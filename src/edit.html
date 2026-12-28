@@ -35,9 +35,12 @@
 		</header>
 		<ul class="object properties">
 			<!--%visibleProperties('edit')-->
-			<li data-property="{name}">
-				{edit}
-			</li>
+			<!--subFields?-->{edit}<!--end-->
+			<!--singleField?-->
+				<li data-property="{name}">
+					{edit}
+				</li>
+			<!--end-->
 			<!--end-->
 		</ul>
 	</form>
