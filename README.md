@@ -104,6 +104,11 @@ Internally, `Edit` relies on the it.rocks action stack to:
 - bind incoming data to this object,
 - prepare the view model and HTML template for the form.
 
+Set `summary` on the action to show a template string on the right of the action bar in edit and creation forms.
+The [template engine](https://github.com/itrocks-ts/template) evaluates it against the object being edited.
+Use trusted template source such as `'Draft'`, `'Ticket {number}'` or `'{./tracking.html}'`.
+Relative includes start in the directory of the object's class. Empty results leave the toolbar unchanged.
+
 ##### `json(request: Request<T>): Promise<JsonResponse>`
 
 Builds a JSON representation of the same edit form/state. This is

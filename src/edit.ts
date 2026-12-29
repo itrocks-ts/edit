@@ -11,11 +11,23 @@ import { dataSource } from '@itrocks/storage'
 export class Edit<T extends object = object> extends Action<T>
 {
 
+	summary?: string
+
 	async html(request: Request<T>)
 	{
 		const object = await this.getObject(request)
 		const route  = routeOf(this)
+
+		let summaryContent
+		if (this.summary) {
+			// Loading Output at module level would compose the layout before Edit is defined.
+			const { renderSummary } = await import('@itrocks/output')
+			summaryContent = await renderSummary(this.summary, object)
+		}
+
 		this.actions = getActions(object, route.slice(route.lastIndexOf('/') + 1))
+		Object.assign(this, { summaryContent })
+
 		return this.htmlTemplateResponse(object, request, __dirname + '/edit.html')
 	}
 
