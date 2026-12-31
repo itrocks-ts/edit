@@ -104,6 +104,10 @@ Internally, `Edit` relies on the it.rocks action stack to:
 - bind incoming data to this object,
 - prepare the view model and HTML template for the form.
 
+In the standard template, set `closeRoute` on the action to return to a specific application route
+such as `'/ticket'` when the user closes the form. It defaults to the object's route.
+Set `allowNew` to `false` to restrict object selectors to existing records. It defaults to `true`.
+
 Set `summary` on the action to show a template string on the right of the action bar in edit and creation forms.
 The [template engine](https://github.com/itrocks-ts/template) evaluates it against the object being edited.
 Use trusted template source such as `'Draft'`, `'Ticket {number}'` or `'{./tracking.html}'`.

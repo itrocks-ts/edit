@@ -17,14 +17,15 @@
 	<!--#main-->
 	<form
 		action="app://(@route)/save" autocomplete="off"
-		data-action="edit" data-allow-new data-class="{%name}" data-id="{?id}" data-route="{@route}"
-		data-if="{%hasFileProperty}" enctype="multipart/form-data" data-end
+		data-action="edit" data-if-allow-new="{.allowNew}" data-allow-new data-end-allow-new
+		data-class="{%name}" data-id="{?id}" data-route="{@route}"
+		data-if-files="{%hasFileProperty}" enctype="multipart/form-data" data-end-files
 		method="post" target="#notifications:prepend"
 	>
 		<header>
 			<h2>{.action.ucFirst} {@output}</h2>
 			<ul class="general actions">
-				<li class="close"><a href="app://(@route)" target="main">Close</a></li>
+				<li class="close"><a href="app://(.closeDestination)" target="main">Close</a></li>
 				<li class="save"><input type="submit" value="Save"></li>
 				<!--id?-->
 				<!--.actions-->
@@ -40,7 +41,7 @@
 			<!--%visibleProperties('edit')-->
 			<!--subFields?-->{edit}<!--end-->
 			<!--singleField?-->
-				<li data-property="{name}">
+				<li data-property="{name}" data-if="{@fullWidth}" data-full-width data-end data-label="{@showLabel}">
 					{edit}
 				</li>
 			<!--end-->

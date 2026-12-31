@@ -11,6 +11,10 @@ import { dataSource } from '@itrocks/storage'
 export class Edit<T extends object = object> extends Action<T>
 {
 
+	allowNew = true
+
+	closeRoute?: string
+
 	summary?: string
 
 	async html(request: Request<T>)
@@ -26,7 +30,7 @@ export class Edit<T extends object = object> extends Action<T>
 		}
 
 		this.actions = getActions(object, route.slice(route.lastIndexOf('/') + 1))
-		Object.assign(this, { summaryContent })
+		Object.assign(this, { closeDestination: this.closeRoute ?? routeOf(object), summaryContent })
 
 		return this.htmlTemplateResponse(object, request, __dirname + '/edit.html')
 	}
